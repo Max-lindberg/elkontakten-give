@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El-Kontakten Give ApS - Autoriseret Elektriker i Give</title>
+    <meta name="description" content="El-Kontakten Give ApS - Din lokale autoriserede elektriker. Professionel el-installation, service og reparation. Ring 75 73 67 00">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'el-yellow': '#F5D800',
+                        'el-yellow-light': '#FFE555',
+                        'el-blue': '#0066CC',
+                        'el-dark-blue': '#004499',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .gradient-animate {
+            background-size: 200% 200%;
+            animation: gradient 15s ease infinite;
+        }
+        .lightning-bg {
+            background-image:
+                linear-gradient(135deg, #F5D800 0%, #FFE555 50%, #F5D800 100%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-sans antialiased" x-data="{ mobileMenu: false, scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 20)">
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 transition-all duration-300"
+            :class="scrolled ? 'bg-el-yellow shadow-2xl py-3' : 'bg-el-yellow/95 backdrop-blur-sm py-5'">
+        <nav class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2 group">
+                    <span class="bg-gray-900 text-el-yellow px-4 py-2 text-2xl font-black transform group-hover:scale-105 transition-transform">EL</span>
+                    <span class="text-gray-900 text-xl font-bold">kontakten</span>
+                    <span class="text-gray-700 text-lg">Give</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <ul class="hidden lg:flex space-x-8">
+                    <li><a href="#hjem" class="text-gray-900 hover:text-el-blue font-medium transition-colors">Hjem</a></li>
+                    <li><a href="#services" class="text-gray-900 hover:text-el-blue font-medium transition-colors">Services</a></li>
+                    <li><a href="#om-os" class="text-gray-900 hover:text-el-blue font-medium transition-colors">Om os</a></li>
+                    <li><a href="#projekter" class="text-gray-900 hover:text-el-blue font-medium transition-colors">Projekter</a></li>
+                    <li><a href="#kontakt" class="text-gray-900 hover:text-el-blue font-medium transition-colors">Kontakt</a></li>
+                </ul>
+
+                <!-- CTA Button -->
+                <div class="hidden lg:block">
+                    <a href="tel:75736700" class="bg-el-blue text-white px-6 py-3 rounded-full font-bold hover:bg-el-dark-blue transform hover:scale-105 transition-all shadow-lg">
+                        Ring 75 73 67 00
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button @click="mobileMenu = !mobileMenu" class="lg:hidden text-gray-900">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path x-show="!mobileMenu" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        <path x-show="mobileMenu" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div x-show="mobileMenu" x-transition class="lg:hidden mt-4 pb-4">
+                <ul class="flex flex-col space-y-4">
+                    <li><a href="#hjem" @click="mobileMenu = false" class="block text-gray-900 hover:text-el-blue font-medium">Hjem</a></li>
+                    <li><a href="#services" @click="mobileMenu = false" class="block text-gray-900 hover:text-el-blue font-medium">Services</a></li>
+                    <li><a href="#om-os" @click="mobileMenu = false" class="block text-gray-900 hover:text-el-blue font-medium">Om os</a></li>
+                    <li><a href="#projekter" @click="mobileMenu = false" class="block text-gray-900 hover:text-el-blue font-medium">Projekter</a></li>
+                    <li><a href="#kontakt" @click="mobileMenu = false" class="block text-gray-900 hover:text-el-blue font-medium">Kontakt</a></li>
+                    <li><a href="tel:75736700" class="block bg-el-blue text-white px-6 py-3 rounded-full font-bold text-center">Ring Nu</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hjem" class="relative lightning-bg pt-32 pb-20 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Text -->
+                <div class="space-y-6 animate-fade-in">
+                    <h1 class="text-5xl lg:text-6xl font-black text-gray-900 leading-tight">
+                        Din lokale <span class="text-el-blue">elektriker</span> i Give og omegn
+                    </h1>
+                    <p class="text-xl text-gray-700 leading-relaxed">
+                        Professionel el-installation og service med over 20 års erfaring. Vi løser alle typer el-opgaver - stort som småt.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#kontakt" class="bg-el-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-el-dark-blue transform hover:scale-105 transition-all shadow-xl text-center">
+                            Få gratis tilbud
+                        </a>
+                        <a href="tel:75736700" class="bg-white text-el-blue px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transform hover:scale-105 transition-all shadow-xl border-2 border-el-blue text-center">
+                            Akut hjælp
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="flex flex-wrap gap-6 pt-4">
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                            </svg>
+                            <span class="text-gray-700 font-medium">Autoriseret</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                            </svg>
+                            <span class="text-gray-700 font-medium">Garanti</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                            </svg>
+                            <span class="text-gray-700 font-medium">24/7 Vagtordning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="relative lg:block hidden">
+                    <div class="relative animate-float">
+                        <img src="Top.ht2.jpg" alt="El-Kontakten Give Logo" class="w-96 h-auto drop-shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-10 right-10 text-6xl opacity-10 animate-pulse">⚡</div>
+        
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">Vores Services</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Vi tilbyder professionelle elektriker-ydelser til både private og erhverv i hele Give området</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Cards -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all group">
+                    <div class="text-5xl mb-6 transform group-hover:scale-110 transition-transform">🏠</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Bolig-installation</h3>
+                    <p class="text-gray-600 mb-6">Komplet el-installation i nye boliger samt renovering og modernisering af eksisterende installationer.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Nybyggeri</li>
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Renovering</li>
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Udvidelser</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all group">
+                    <div class="text-5xl mb-6 transform group-hover:scale-110 transition-transform">🏭</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Erhverv</h3>
+                    <p class="text-gray-600 mb-6">Professionelle løsninger til erhvervslivet. Fra kontorer til produktionsfaciliteter.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Kontor installation</li>
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Butikker</li>
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Industri</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all group">
+                    <div class="text-5xl mb-6 transform group-hover:scale-110 transition-transform">🔧</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Service & Reparation</h3>
+                    <p class="text-gray-600 mb-6">Hurtig og effektiv fejlfinding og reparation. Vi kommer når du har brug for os.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> 24/7 vagtordning</li>
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Fejlfinding</li>
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Akut hjælp</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all group">
+                    <div class="text-5xl mb-6 transform group-hover:scale-110 transition-transform">💡</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">LED & Belysning</h3>
+                    <p class="text-gray-600 mb-6">Energibesparende belysningsløsninger. Vi hjælper med design og installation.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> LED konvertering</li>
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Belysningsdesign</li>
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Energioptimering</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all group">
+                    <div class="text-5xl mb-6 transform group-hover:scale-110 transition-transform">🏡</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart Home</h3>
+                    <p class="text-gray-600 mb-6">Intelligent styring af dit hjem. Fra lys til varmestyring og sikkerhed.</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Lysstyring</li>
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Varmestyring</li>
+                        <li class="flex items-center"><span class="text-el-blue mr-2">✓</span> Sikkerhed</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gradient-to-br from-el-blue to-el-dark-blue text-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all group">
+                    <div class="text-5xl mb-6 transform group-hover:scale-110 transition-transform">⚡</div>
+                    <h3 class="text-2xl font-bold mb-4">El-tjek</h3>
+                    <p class="mb-6">Grundig gennemgang af din el-installation. Få tryghed og sikkerhed.</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="text-el-yellow mr-2">✓</span> Sikkerhedstjek</li>
+                        <li class="flex items-center"><span class="text-el-yellow mr-2">✓</span> Rapport</li>
+                        <li class="flex items-center"><span class="text-el-yellow mr-2">✓</span> Anbefalinger</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-gradient-to-r from-el-blue to-el-dark-blue text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-5xl font-black mb-2">20+</div>
+                    <div class="text-el-yellow">År erfaring</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-black mb-2">500+</div>
+                    <div class="text-el-yellow">Tilfredse kunder</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-black mb-2">24/7</div>
+                    <div class="text-el-yellow">Vagtordning</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-black mb-2">100%</div>
+                    <div class="text-el-yellow">Garanti</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="om-os" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-6">Om El-Kontakten Give</h2>
+                    <p class="text-xl text-gray-600 mb-6 leading-relaxed">
+                        El-Kontakten Give ApS er din lokale elektriker i Give og omegn. Vi er et team af erfarne elektrikere, der sætter kvalitet, sikkerhed og kundetilfredshed i højsædet.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Med mange års erfaring i branchen, leverer vi professionelle løsninger til både private og erhverv. Ingen opgave er for stor eller for lille.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-6 h-6 text-el-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                            </svg>
+                            <div>
+                                <div class="font-bold text-gray-900">Autoriseret</div>
+                                <div class="text-sm text-gray-600">Godkendt el-installatør</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-6 h-6 text-el-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                            </svg>
+                            <div>
+                                <div class="font-bold text-gray-900">Hurtig respons</div>
+                                <div class="text-sm text-gray-600">Vi kommer når du kalder</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-6 h-6 text-el-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                            </svg>
+                            <div>
+                                <div class="font-bold text-gray-900">Fair priser</div>
+                                <div class="text-sm text-gray-600">Konkurrencedygtige priser</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-6 h-6 text-el-blue mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                            </svg>
+                            <div>
+                                <div class="font-bold text-gray-900">Garanti</div>
+                                <div class="text-sm text-gray-600">På alt vores arbejde</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#kontakt" class="inline-block bg-el-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-el-dark-blue transform hover:scale-105 transition-all shadow-xl">
+                        Kontakt os i dag
+                    </a>
+                </div>
+
+                <div class="relative">
+                    <div class="bg-el-yellow rounded-3xl p-12 shadow-2xl">
+                        <div class="text-center">
+                            <div class="text-8xl mb-6">🛠️</div>
+                            <h3 class="text-3xl font-black text-gray-900 mb-4">Kvalitet i hver detalje</h3>
+                            <p class="text-gray-700">Vi går aldrig på kompromis med kvalitet og sikkerhed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects/Portfolio Section -->
+    <section id="projekter" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">Udvalgte Projekter</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Se et udvalg af vores seneste projekter og installationer</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group cursor-pointer">
+                    <div class="bg-gray-300 h-64 rounded-2xl overflow-hidden mb-4 relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <h3 class="text-xl font-bold">Villa installation</h3>
+                                <p class="text-sm">Komplet el-installation i nybyggeri</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="bg-gray-300 h-64 rounded-2xl overflow-hidden mb-4 relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <h3 class="text-xl font-bold">LED konvertering</h3>
+                                <p class="text-sm">Energioptimering for erhverv</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="bg-gray-300 h-64 rounded-2xl overflow-hidden mb-4 relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <h3 class="text-xl font-bold">Smart Home</h3>
+                                <p class="text-sm">Intelligent boligstyring</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">Hvad siger kunderne</h2>
+                <p class="text-xl text-gray-600">Vi er stolte af vores mange tilfredse kunder</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <div class="flex mb-4">
+                        <span class="text-el-yellow text-2xl">★★★★★</span>
+                    </div>
+                    <p class="text-gray-700 mb-4 italic">"Fantastisk service! De kom hurtigt og løste problemet professionelt. Kan varmt anbefales."</p>
+                    <div class="font-bold text-gray-900">- Anders P., Give</div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <div class="flex mb-4">
+                        <span class="text-el-yellow text-2xl">★★★★★</span>
+                    </div>
+                    <p class="text-gray-700 mb-4 italic">"Vi har brugt El-Kontakten til flere projekter. Altid pålidelige og til tiden."</p>
+                    <div class="font-bold text-gray-900">- Maria L., Billund</div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <div class="flex mb-4">
+                        <span class="text-el-yellow text-2xl">★★★★★</span>
+                    </div>
+                    <p class="text-gray-700 mb-4 italic">"Fair priser og god kvalitet. De forklarer alt grundigt og er meget professionelle."</p>
+                    <div class="font-bold text-gray-900">- Thomas K., Vejle</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontakt" class="py-20 bg-gradient-to-br from-el-blue to-el-dark-blue text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-black mb-4">Kontakt os</h2>
+                <p class="text-xl text-el-yellow">Vi er klar til at hjælpe dig</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6 text-el-yellow">El-Kontakten Give ApS</h3>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <svg class="w-6 h-6 text-el-yellow mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <div>
+                                    <div class="font-bold">Adresse</div>
+                                    <div>Ryttervangen 23, 7323 Give</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <svg class="w-6 h-6 text-el-yellow mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                                <div>
+                                    <div class="font-bold">Telefon</div>
+                                    <a href="tel:75736700" class="hover:text-el-yellow">75 73 67 00</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <svg class="w-6 h-6 text-el-yellow mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                <div>
+                                    <div class="font-bold">Fax</div>
+                                    <div>75 73 67 01</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <svg class="w-6 h-6 text-el-yellow mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div>
+                                    <div class="font-bold">Åbningstider</div>
+                                    <div>Mandag - Torsdag: 07:00 - 16:00</div>
+                                    <div>Fredag: 07:00 - 15:00</div>
+                                    <div class="text-el-yellow mt-2">24/7 Vagtordning</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Call to Action -->
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-4">Få et gratis tilbud</h3>
+                        <p class="mb-6">Ring til os eller send en email, så vender vi tilbage hurtigst muligt.</p>
+                        <a href="tel:75736700" class="inline-block bg-el-yellow text-gray-900 px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-300 transform hover:scale-105 transition-all">
+                            Ring 75 73 67 00
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Team -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 text-el-yellow">Vores Team</h3>
+
+                    <div class="space-y-6">
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-6">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-el-yellow rounded-full flex items-center justify-center">
+                                    <span class="text-2xl">👨</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold">Jan Madsen</h4>
+                                    <p class="text-el-yellow">Elektriker & Partner</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 pl-20">
+                                <a href="mailto:jan@elkontaktengive.dk" class="flex items-center space-x-2 hover:text-el-yellow">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span>jan@elkontaktengive.dk</span>
+                                </a>
+                                <a href="tel:40908041" class="flex items-center space-x-2 hover:text-el-yellow">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span>40 90 80 41</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-6">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-el-yellow rounded-full flex items-center justify-center">
+                                    <span class="text-2xl">👨</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold">Torben Lund</h4>
+                                    <p class="text-el-yellow">Elektriker & Partner</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2 pl-20">
+                                <a href="mailto:torben@elkontaktengive.dk" class="flex items-center space-x-2 hover:text-el-yellow">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span>torben@elkontaktengive.dk</span>
+                                </a>
+                                <a href="tel:40908040" class="flex items-center space-x-2 hover:text-el-yellow">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span>40 90 80 40</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map placeholder -->
+                    <div class="mt-8 bg-white/10 backdrop-blur rounded-2xl h-64 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">📍</div>
+                            <p class="text-el-yellow">Find os i Give centrum</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="bg-el-yellow text-gray-900 px-3 py-1 text-xl font-black">EL</span>
+                        <span class="font-bold">kontakten Give</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Din lokale elektriker siden etableringen. Vi løser alle el-opgaver professionelt.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-el-yellow">Services</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Bolig installation</a></li>
+                        <li><a href="#" class="hover:text-white">Erhverv</a></li>
+                        <li><a href="#" class="hover:text-white">Service & Reparation</a></li>
+                        <li><a href="#" class="hover:text-white">Smart Home</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-el-yellow">Information</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#om-os" class="hover:text-white">Om os</a></li>
+                        <li><a href="#projekter" class="hover:text-white">Projekter</a></li>
+                        <li><a href="#kontakt" class="hover:text-white">Kontakt</a></li>
+                        <li><a href="#" class="hover:text-white">Vagtordning</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4 text-el-yellow">Kontakt</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Ryttervangen 23, 7323 Give</li>
+                        <li><a href="tel:75736700" class="hover:text-white">75 73 67 00</a></li>
+                        <li>CVR: [Indsæt CVR nummer]</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 El-Kontakten Give ApS. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
